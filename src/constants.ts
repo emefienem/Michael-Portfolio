@@ -2,7 +2,12 @@ export const projectLinks = [
   {
     href: "https://demo-ebinum.vercel.app",
     title: "EBINUM — Payment Intelligence Platform",
-    role: "Software Engineer",
+    role: "Founder & Software Engineer",
+  },
+  {
+    href: "https://bridgemobility.ng",
+    title: "BRIDGE — Fair-Price Ride-Hailing (Pre-launch MVP)",
+    role: "Founder & Software Engineer",
   },
   {
     href: "https://www.acelubesolutions.com",
