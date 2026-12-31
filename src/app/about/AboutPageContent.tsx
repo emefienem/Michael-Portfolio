@@ -1,6 +1,8 @@
 "use client";
 
+import { contributions, mergedPullRequestCount } from "@/constants";
 import gsap from "gsap";
+import Link from "next/link";
 import React, { useEffect, useRef } from "react";
 
 const AboutContent = () => {
@@ -48,6 +50,18 @@ const AboutContent = () => {
           explain, and optimize payment outcomes.
         </p>
 
+        <p className="mt-3 text-xs lg:text-sm gsap-opacity">
+          I also contribute to open source, with {mergedPullRequestCount} pull
+          requests merged across {contributions.length} projects, from Soroban
+          smart contract testing to developer tools.{" "}
+          <Link
+            href="/open-source"
+            className="underline underline-offset-4 hover:line-through"
+          >
+            See the merged work
+          </Link>
+        </p>
+
         <p className="mt-10 text-xs lg:text-sm gsap-opacity">
           I care about writing software that is reliable, maintainable, and
           useful—not just software that works once.
@@ -60,9 +74,9 @@ const AboutContent = () => {
         </h3>
 
         <p className="text-xs md:text-sm gsap-opacity">
-          TypeScript / Node.js / Python / React / Next.js / PostgreSQL /
+          TypeScript / Node.js / Python / Rust / React / Next.js / PostgreSQL /
           Prisma / Redis / REST APIs / Microservices / Docker / System Design
-          / Git.
+          / Soroban / Git.
         </p>
       </div>
     </section>

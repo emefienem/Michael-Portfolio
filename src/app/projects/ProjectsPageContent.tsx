@@ -26,14 +26,11 @@ const ProjectsPageContent = () => {
   }, []);
 
   return (
-    <div
-      className="flex-1 justify-center flex flex-col lg:flex-row lg:items-end mt-20"
-      ref={containerRef}
-    >
-      <section className="p-5 flex-1 md:m-10 lg:m-20">
-        <h3 className="gsap-opacity text-sm uppercase md:text-base">
+    <div className="flex flex-col lg:flex-row mt-10 lg:mt-20" ref={containerRef}>
+      <section className="p-5 flex-1 md:mx-10 lg:mx-20 lg:sticky lg:top-20 lg:self-start">
+        <h1 className="gsap-opacity text-sm uppercase md:text-base">
           Projects
-        </h3>
+        </h1>
 
         <p className="gsap-opacity text-xs mt-5 md:text-sm">
           A selection of products and systems I&apos;ve built across
@@ -47,23 +44,34 @@ const ProjectsPageContent = () => {
         </p>
       </section>
 
-      <section className="mt-5 md:mx-10 md:my-5 p-5 flex-[2]">
-        <ul className="flex flex-col gap-5 text-[10vw] md:text-[10vw] lg:text-[6vw] leading-[100%]">
-          {projectLinks.map(({ href, title, role }) => (
-            <div key={href}>
-              <li className="origin-left lg:hover:scale-[1.04] transition-[.5s_all_ease-in-out]">
-                <a
-                  href={href}
-                  className="uppercase link inline-block sonder-font"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+      <section className="md:mx-10 p-5 flex-[2.3] min-w-0">
+        <ul>
+          {projectLinks.map(({ href, title, summary, role }) => (
+            <li key={href} className="link border-t border-primary/20">
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="group block py-7"
+              >
+                <h2 className="origin-left lg:group-hover:scale-[1.04] transition-transform duration-500 uppercase sonder-font text-[10vw] lg:text-[5vw] leading-none">
                   {title}
-                </a>
-              </li>
+                </h2>
 
-              <p className="text-xs gsap-opacity">{`- ${role}`}</p>
-            </div>
+                <div className="flex flex-wrap justify-between gap-x-10 gap-y-2 mt-4 text-xs md:text-sm">
+                  <p>
+                    {summary}
+                    <span className="block mt-1 text-xs opacity-70">
+                      {role}
+                    </span>
+                  </p>
+
+                  <span className="text-xs uppercase underline underline-offset-4 group-hover:line-through">
+                    {href.includes("github.com") ? "Source" : "Visit"} ↗
+                  </span>
+                </div>
+              </a>
+            </li>
           ))}
         </ul>
       </section>

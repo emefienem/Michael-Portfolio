@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const Projects = () => {
   return (
-    <main className="text-primary projects bg-secondary min-h-screen">
+    <main className="text-primary projects bg-secondary min-h-screen flex-1 min-w-0">
       <Loading invertedColor />
 
       {/* so that the metadata is server rendered and the animation is client only */}

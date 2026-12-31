@@ -31,7 +31,8 @@ body:has(.contact) .navbar {
   color: #ece7e1;
 }
 
-body:has(.home) .home-link {
+body:has(.home) .home-link,
+body:has(.home) .page-link {
   display: none;
 }
 

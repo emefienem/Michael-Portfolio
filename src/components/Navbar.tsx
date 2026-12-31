@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React from "react";
-import { navItems } from "@/constants";
+import { mainLinks, navItems } from "@/constants";
 
 interface NavbarLinksTypes {
   href: string;
@@ -18,21 +21,35 @@ const NavbarLink = ({ href, label }: NavbarLinksTypes) => {
 };
 
 const Navbar = () => {
+  const pathname = usePathname();
+
   return (
-    <nav className="navbar p-5 md:py-10 lg:py-5">
-      <ul className="flex text-xs gap-10 md:gap-16 max-w-[1400px] lg:scale-y-[-1] justify-start lg:items-start lg:scale-x-[-1] mx-auto lg:[writing-mode:vertical-rl] lg:flex-row-reverse lg:h-[calc(100dvh-50px)] relative">
+    <nav aria-label="Site" className="navbar p-5 md:py-10 lg:py-5">
+      <ul className="flex flex-wrap lg:flex-nowrap text-xs gap-x-5 gap-y-3 md:gap-x-10 lg:gap-8 max-w-[1400px] lg:scale-y-[-1] justify-start lg:items-start lg:scale-x-[-1] mx-auto lg:[writing-mode:vertical-rl] lg:flex-row-reverse lg:h-[calc(100dvh-50px)] lg:sticky lg:top-5">
         <li className="home-link">
           <Link href="/" className="uppercase hover:line-through">
             Home
           </Link>
         </li>
 
-        {navItems.map((item, index) => (
-          <NavbarLink key={index} href={item.href} label={item.label} />
+        {mainLinks.map(({ href, label }) => (
+          <li key={href} className="page-link">
+            <Link
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              className="uppercase hover:line-through aria-[current=page]:underline underline-offset-4"
+            >
+              {label}
+            </Link>
+          </li>
         ))}
-        <p className="ml-auto lg:absolute top-0">
+
+        {navItems.map((item) => (
+          <NavbarLink key={item.href} href={item.href} label={item.label} />
+        ))}
+        <li className="ml-auto lg:absolute top-0">
           &#169;{new Date().getFullYear()}
-        </p>
+        </li>
       </ul>
     </nav>
   );
