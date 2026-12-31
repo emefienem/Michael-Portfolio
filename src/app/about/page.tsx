@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const About = () => {
   return (
-    <main className="about bg-primary min-h-screen lg:h-screen w-screen md:flex max-w-[1440px] mx-auto text-secondary">
+    <main className="about bg-primary min-h-screen w-screen md:flex max-w-[1440px] mx-auto text-secondary">
       <Loading />
       {/* so that the metadata is server rendered and the animation is client only */}
       <AboutPageContent />

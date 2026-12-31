@@ -1,45 +1,218 @@
 export const projectLinks = [
   {
     href: "https://demo-ebinum.vercel.app",
-    title: "EBINUM — Payment Intelligence Platform",
+    title: "EBINUM",
+    summary: "Payment Intelligence Platform",
     role: "Founder & Software Engineer",
   },
   {
     href: "https://bridgemobility.ng",
-    title: "BRIDGE — Fair-Price Ride-Hailing (Pre-launch MVP)",
+    title: "BRIDGE",
+    summary: "Fair-Price Ride-Hailing (Pre-launch MVP)",
     role: "Founder & Software Engineer",
   },
   {
     href: "https://www.acelubesolutions.com",
-    title: "AceLube — Lubricants & Oil Products",
+    title: "AceLube",
+    summary: "Lubricants & Oil Products",
     role: "Software Developer (Client Project)",
   },
   {
     href: "https://ace-energy-solutions.vercel.app",
-    title: "ACE Energy — Petroleum & Gas Export",
+    title: "ACE Energy",
+    summary: "Petroleum & Gas Export",
     role: "Software Developer (Client Project)",
   },
   {
     href: "https://github.com/emefienem/automation-product.git",
-    title: "AI Workflow Automation Platform",
+    title: "AI Workflow Automation",
+    summary: "Workflow automation platform",
     role: "Software Engineer",
   },
   {
     href: "https://ai-waste-management-system.vercel.app/",
-    title: "AI Waste Management System",
+    title: "AI Waste Management",
+    summary: "Waste management system",
     role: "Software Developer",
   },
   {
     href: "https://wireframe-to-code-emefienem.vercel.app/",
-    title: "Wireframe-to-Code Converter",
+    title: "Wireframe-to-Code",
+    summary: "Wireframe-to-code converter",
     role: "Software Developer",
   },
   {
     href: "https://decentraland-emefienem.vercel.app",
-    title: "Decentraland Clone",
+    title: "Decentraland",
+    summary: "Decentraland clone",
     role: "Frontend Developer",
   },
 ];
+
+export const mainLinks = [
+  { href: "/projects", label: "Projects" },
+  { href: "/open-source", label: "Open Source" },
+  { href: "/technical-writing", label: "Technical Writing" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+export type PullRequest = {
+  number: number;
+  title: string;
+  mergedAt: string; // YYYY-MM-DD, from GitHub
+};
+
+export type Contribution = {
+  project: string;
+  repo: string; // GitHub "owner/name"; PR links are built from it
+  about: string;
+  languages: string[]; // counted in the page's metrics
+  tools?: string[];
+  highlight?: string;
+  points: string[];
+  pullRequests: PullRequest[];
+  quote?: { text: string; href: string };
+};
+
+// Only list pull requests that GitHub shows as merged.
+export const contributions: Contribution[] = [
+  {
+    project: "Signbait",
+    repo: "standing-order-labs/signbait",
+    about: "Security testing for programs that sign Stellar transactions.",
+    languages: ["Rust", "JavaScript"],
+    tools: ["Stellar SDK"],
+    highlight: "5/5 honest scenarios completed. 18/18 bait scenarios held.",
+    points: [
+      "Implemented seeded, replayable generation of randomized signing requests in Rust, with a generate CLI command, JSON and Markdown reports, reproducibility tests and an architecture decision record.",
+      "Built a defensive JavaScript signer that validates contract, function, recipient, amount and expiry, rejects duplicate signing and refuses real-network passphrases.",
+      "Extracted shared validation rules without breaking existing exports, and added scenario runs to CI.",
+    ],
+    pullRequests: [
+      {
+        number: 99,
+        title: "Add careful key-holding JavaScript signer",
+        mergedAt: "2026-12-30",
+      },
+      {
+        number: 68,
+        title: "Add deterministic generated signing requests",
+        mergedAt: "2026-12-28",
+      },
+    ],
+  },
+  {
+    project: "Standing Order",
+    repo: "standing-order-labs/standing-order",
+    about: "Recurring payments on Stellar, built on Soroban smart contracts.",
+    languages: ["Rust"],
+    tools: ["Soroban", "Smart contract testing"],
+    highlight: "Resolved an issue maintainers rated high complexity.",
+    points: [
+      "Extended randomized lifecycle tests across merchant transfers, pausing, plan deactivation and batch cancellation.",
+      "Strengthened invariant checks for payment routing, subscription counts, merchant ownership and failure-state consistency.",
+    ],
+    pullRequests: [
+      {
+        number: 369,
+        title: "Expand randomized subscription lifecycle coverage",
+        mergedAt: "2026-12-24",
+      },
+    ],
+    quote: {
+      text: "This is a strong first contribution.",
+      href: "https://github.com/standing-order-labs/standing-order/pull/369#pullrequestreview-6500538589",
+    },
+  },
+  {
+    project: "OpenSRE",
+    repo: "Tracer-Cloud/opensre",
+    about: "Open source agent for CI/CD reliability.",
+    languages: ["Python"],
+    highlight: "Merged into a project with 18k+ GitHub stars.",
+    points: [
+      "Fixed data validation for list-shaped payloads and updated the validation tests, keeping existing payload structures compatible.",
+    ],
+    pullRequests: [
+      {
+        number: 1151,
+        title: "Attach data quality issues for list payloads",
+        mergedAt: "2026-04-30",
+      },
+    ],
+  },
+  {
+    project: "MakeMyEvent",
+    repo: "make-my-event/makemyevent",
+    about: "Open source platform for event discovery, ticketing and registration.",
+    languages: ["TypeScript"],
+    tools: ["Next.js", "PostgreSQL", "Prisma", "React Email", "Resend"],
+    highlight: "Two product features merged.",
+    points: [
+      "Built a registration waitlist: when an event is full, attendees are waitlisted instead of rejected. Covers the database migration, capacity check, email notification and checkout UI.",
+      "Added automated ticket delivery, emailing each attendee their event details and entry QR code after they register.",
+    ],
+    pullRequests: [
+      {
+        number: 24,
+        title: "Add registration waitlist",
+        mergedAt: "2026-05-08",
+      },
+      {
+        number: 18,
+        title: "Automated ticket delivery",
+        mergedAt: "2026-05-04",
+      },
+    ],
+  },
+  {
+    project: "DevTools Hub",
+    repo: "shabeeltt/devtools-hub",
+    about: "Open source collection of browser-based developer tools.",
+    languages: ["TypeScript"],
+    tools: ["React"],
+    points: [
+      "Built a bidirectional JSON/CSV converter with input validation and integrated it into the tool catalog.",
+    ],
+    pullRequests: [
+      {
+        number: 82,
+        title: "Add JSON ↔ CSV converter tool",
+        mergedAt: "2026-06-02",
+      },
+    ],
+  },
+  {
+    project: "HAProxy for VS Code",
+    repo: "JuanTorchia/gmm-haproxy-vscode",
+    about: "HAProxy language server and linter for VS Code.",
+    languages: ["TypeScript"],
+    points: [
+      "Expanded parser and validator test coverage with a production-style HAProxy TLS configuration fixture.",
+    ],
+    pullRequests: [
+      {
+        number: 30,
+        title: "Add TLS termination fixture and parser validation tests",
+        mergedAt: "2026-07-03",
+      },
+    ],
+  },
+];
+
+export const mergedPullRequestCount = contributions.reduce(
+  (total, { pullRequests }) => total + pullRequests.length,
+  0
+);
+
+export const contributionLanguages = Array.from(
+  new Set(contributions.flatMap(({ languages }) => languages))
+);
+
+// Live GitHub search: merged pull requests to repositories Michael doesn't own.
+export const mergedPullRequestsUrl =
+  "https://github.com/search?q=author%3Aemefienem+-user%3Aemefienem+is%3Apr+is%3Amerged&type=pullrequests";
 
 export const navItems = [
   { href: "https://github.com/emefienem", label: "GH" },
